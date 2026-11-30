@@ -212,7 +212,7 @@ tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt", "json"]
 dotenvy = "0.15.7"
 envy = "0.4.2"
 redis = { version = "0.29", features = ["tokio-comp"], optional = true }
-async-nats = { version = "0.47", optional = true }
+async-nats = { workspace = true, optional = true }
 tokio-cron-scheduler = { version = "0.15.1", optional = true }
 linkme = { version = "0.3", optional = true }
 ## File-format parsers for `ConfigSource::File` (TOML + YAML); `serde_json`
@@ -262,10 +262,10 @@ futures-util = "0.3"
 # Test-only tokio features (paused clock for timeout tests). Merges with the
 # workspace tokio via feature unification; never affects downstream builds.
 tokio = { workspace = true, features = ["test-util"] }
-ed25519-dalek = { version = "2", features = ["pkcs8", "pem", "std", "rand_core"] }
-ed25519 = { version = "2", features = ["pkcs8", "pem"] }
+ed25519-dalek = { version = "3", features = ["pkcs8", "pem", "rand_core"] }
+ed25519 = { version = "3", features = ["pkcs8", "pem"] }
 rand = "0.10"
-pkcs8 = { version = "0.10", features = ["pem"] }
+pkcs8 = { version = "0.11", features = ["pem"] }
 chrono = "0.4"
 http-body-util = "0.1"
 josekit = "0.10"

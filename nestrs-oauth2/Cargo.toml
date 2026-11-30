@@ -28,9 +28,9 @@ arc-swap = "1"
 parking_lot = "0.12"
 url = "2"
 chrono = { version = "0.4", default-features = false, features = ["clock", "serde"] }
-ed25519-dalek = { version = "2", features = ["pem"], optional = true }
+ed25519-dalek = { version = "3", features = ["pem"], optional = true }
 sha2 = { version = "0.10", optional = true }
-pkcs8 = { version = "0.10", features = ["pem"], optional = true }
+pkcs8 = { version = "0.11", features = ["pem"], optional = true }
 bcrypt = { version = "0.15", optional = true }
 argon2 = { version = "0.5", optional = true }
 nestrs-oauth2-macros = { path = "../nestrs-oauth2-macros", version = "1.7.1", optional = true }
@@ -39,8 +39,8 @@ nestrs-oauth2-macros = { path = "../nestrs-oauth2-macros", version = "1.7.1", op
 wiremock = "0.6"
 tower = { version = "0.5", features = ["util"] }
 http-body-util = "0.1"
-ed25519-dalek = { version = "2", features = ["pem"] }
-pkcs8 = { version = "0.10", features = ["pem"] }
+ed25519-dalek = { version = "3", features = ["pem"] }
+pkcs8 = { version = "0.11", features = ["pem"] }
 josekit = "0.10"
 sha2 = "0.10"
 rand = "0.10"

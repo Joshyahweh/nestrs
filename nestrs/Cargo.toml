@@ -225,14 +225,14 @@ serde_yaml = "0.9"
 ## feature flag. Pulled in only when the flag is on so apps that don't
 ## need hot-reload pay no compile cost.
 notify = { version = "6.1", optional = true }
-opentelemetry = { version = "0.32.0", features = ["trace"], optional = true }
+opentelemetry = { version = "0.33.1", features = ["trace"], optional = true }
 opentelemetry_sdk = { version = "0.33.1", features = ["rt-tokio"], optional = true }
-opentelemetry-otlp = { version = "0.32.0", default-features = false, features = ["trace", "metrics", "logs", "grpc-tonic"], optional = true }
-tracing-opentelemetry = { version = "0.33.0", default-features = false, optional = true }
+opentelemetry-otlp = { version = "0.33.1", default-features = false, features = ["trace", "metrics", "logs", "grpc-tonic"], optional = true }
+tracing-opentelemetry = { version = "0.34.0", default-features = false, optional = true }
 # Bridges the `tracing` facade to the OTLP logger provider: with
 # `OpenTelemetryConfig::logs()`, every tracing event additionally becomes an
 # OpenTelemetry log record exported over the same OTLP pipeline as traces.
-opentelemetry-appender-tracing = { version = "0.32", optional = true }
+opentelemetry-appender-tracing = { version = "0.33.1", optional = true }
 sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "tls-rustls-ring", "any", "macros", "postgres", "sqlite"], optional = true }
 ## Query-string parsing for the `#[nestrs::crud]` proc-macro's list endpoint
 ## (`?filter[field]=x&sort=field:DIR&page=2&per_page=10`). Bracketed-key syntax

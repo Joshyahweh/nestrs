@@ -10,10 +10,10 @@ pub enum MongoError {
     Driver(mongodb::error::Error),
     /// `MongoModule::for_root` was not called before a service operation.
     NotConfigured,
-    /// BSON serialization/deserialization failed.
-    Bson(bson::ser::Error),
-    /// BSON deserialization failed (separate variant — upstream splits these).
-    BsonDe(bson::de::Error),
+    /// BSON serialization failed, or a non-decode BSON error.
+    Bson(bson::error::Error),
+    /// BSON deserialization failed.
+    BsonDe(bson::error::Error),
     /// Operation timed out before completing.
     Timeout,
     /// A caller-supplied filter / update document was invalid.
@@ -53,15 +53,12 @@ impl From<mongodb::error::Error> for MongoError {
     }
 }
 
-impl From<bson::ser::Error> for MongoError {
-    fn from(e: bson::ser::Error) -> Self {
-        MongoError::Bson(e)
-    }
-}
-
-impl From<bson::de::Error> for MongoError {
-    fn from(e: bson::de::Error) -> Self {
-        MongoError::BsonDe(e)
+impl From<bson::error::Error> for MongoError {
+    fn from(e: bson::error::Error) -> Self {
+        match e.kind {
+            bson::error::ErrorKind::Deserialization { .. } => MongoError::BsonDe(e),
+            _ => MongoError::Bson(e),
+        }
     }
 }
 

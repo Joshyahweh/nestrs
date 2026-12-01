@@ -10,7 +10,7 @@ Handlers are registered **imperatively** (e.g. in `on_module_init` or bootstrap)
 
 ```toml
 [dependencies]
-nestrs-cqrs = "1.7.1"
+nestrs-cqrs = "2.0.0"
 async-trait = "0.1"
 ```
 

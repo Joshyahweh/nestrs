@@ -8,13 +8,13 @@ Register named `LanguageModel` implementations, call `generate_text` / `generate
 
 ```toml
 [dependencies]
-nestrs-ai = "1.7.1"
+nestrs-ai = "2.0.0"
 ```
 
 Or via the umbrella (also enables `resilience`):
 
 ```toml
-nestrs = { version = "1.7.1", features = ["ai"] }
+nestrs = { version = "2.0.0", features = ["ai"] }
 ```
 
 ## Register models
@@ -102,7 +102,7 @@ Register handlers on `AgentToolRegistry` / `AgentFunction`. **Tool handlers must
 
 - Guide: [AI](https://github.com/Joshyahweh/nestrs/blob/main/mintlify-docs/ecosystem/ai.mdx)
 - Hub: [Reliability](https://github.com/Joshyahweh/nestrs/blob/main/mintlify-docs/guides/reliability.mdx)
-- rustdoc: <https://docs.rs/nestrs-ai/1.7.1>
+- rustdoc: <https://docs.rs/nestrs-ai/2.0.0>
 - Lab: `cargo run -p lab --bin lab9_nestjs12`
 
 ## License

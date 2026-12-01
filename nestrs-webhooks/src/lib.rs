@@ -8,7 +8,7 @@
 //! [`WebhooksOptions::outbox`] with [`nestrs_outbox::OutboxRelay`] for durable delivery.
 //!
 //! Umbrella feature: `nestrs` / `webhooks` (implies `outbox`) → `nestrs::webhooks`.
-#![doc(html_root_url = "https://docs.rs/nestrs-webhooks/1.7.1")]
+#![doc(html_root_url = "https://docs.rs/nestrs-webhooks/2.0.0")]
 
 mod module;
 mod options;

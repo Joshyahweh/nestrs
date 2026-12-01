@@ -1,6 +1,6 @@
 name: publish-crates
 
-# Publishes every workspace member after preflight. Tag `v1.7.1` on `main` or use manual dispatch.
+# Publishes every workspace member after preflight. Tag `v2.0.0` on `main` or use manual dispatch.
 # After a successful tag-triggered publish, creates a GitHub Release (shows "Latest" on the repo).
 on:
   push:
@@ -137,7 +137,7 @@ jobs:
             return 1
           }
           # Dependency order for every publishable workspace member at
-          # workspace.package.version (currently 1.7.1). `nestrs-drizzle`
+          # workspace.package.version (currently 2.0.0). `nestrs-drizzle`
           # stays carved out (not a workspace member).
           #
           # Leaves (no nestrs-* deps):

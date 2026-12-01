@@ -56,9 +56,20 @@ let users = svc.model::<User>().await?;
 
 ## Feature flags
 
-- `default = []` — TLS via `rustls`, BSON `compat-3-0-0` codec.
+- `default = []` — TLS via `rustls`, BSON 3 (`mongodb` feature `bson-3`, codec `compat-3-3-0`).
 - `dns-resolver` — `mongodb+srv://` Atlas-style seed lists (pulls `hickory-*`).
 - `all` — convenience for everything.
+
+## Upgrading from 1.7.1
+
+2.0.0 publishes `bson` 3 and `mongodb` 3.10 with the `bson-3` feature, and re-exports both crates. Apps that depend on `mongodb` directly need the same feature:
+
+```toml
+mongodb = { version = "3.10", features = ["bson-3"] }
+bson = "3"
+```
+
+`Filter` and `Update` wrap `bson` 3 documents.
 
 ## License
 

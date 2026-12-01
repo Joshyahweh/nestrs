@@ -8,13 +8,13 @@ Wrap fallible async work in **retry** (exponential backoff + jitter), **timeout*
 
 ```toml
 [dependencies]
-nestrs-resilience = "1.7.1"
+nestrs-resilience = "2.0.0"
 ```
 
 Or via the umbrella:
 
 ```toml
-nestrs = { version = "1.7.1", features = ["resilience"] }
+nestrs = { version = "2.0.0", features = ["resilience"] }
 ```
 
 ## Register
@@ -98,7 +98,7 @@ Prefer stable `errorCode` values on `nestrs::HttpException` when surfacing these
 
 - Guide: [Resilience](https://github.com/Joshyahweh/nestrs/blob/main/mintlify-docs/ecosystem/resilience.mdx)
 - Hub: [Reliability](https://github.com/Joshyahweh/nestrs/blob/main/mintlify-docs/guides/reliability.mdx)
-- rustdoc: <https://docs.rs/nestrs-resilience/1.7.1>
+- rustdoc: <https://docs.rs/nestrs-resilience/2.0.0>
 - Lab: `cargo run -p lab --bin lab9_nestjs12`
 
 ## License

@@ -5,9 +5,9 @@
 //! protect nestrs handlers with [`BetterAuthGuard`] (session cookie).
 //!
 //! This crate does not depend on a specific `better-auth` crate version so
-//! MSRV 1.88 stays intact; you pass the already-built router in.
+//! MSRV 1.89 stays intact; you pass the already-built router in.
 
-#![doc(html_root_url = "https://docs.rs/nestrs-better-auth/1.7.1")]
+#![doc(html_root_url = "https://docs.rs/nestrs-better-auth/2.0.0")]
 
 use async_trait::async_trait;
 use axum::http::request::Parts;

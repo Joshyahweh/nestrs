@@ -5,14 +5,14 @@ description: "Nest the better-auth.rs Axum router into nestrs and guard routes w
 
 This crate does **not** reimplement Better Auth. You build the Axum router from [better-auth.rs](https://github.com/better-auth-rs/better-auth-rs) in your app, then nest it and protect nestrs handlers with `BetterAuthGuard`.
 
-The crate does not depend on a specific `better-auth` package so MSRV 1.88 stays intact.
+The crate does not depend on a specific `better-auth` package so MSRV 1.89 stays intact.
 
 ## Install
 
 ```toml
 [dependencies]
-nestrs = "1.7.1"
-nestrs-better-auth = "1.7.1"
+nestrs = "2.0.0"
+nestrs-better-auth = "2.0.0"
 ```
 
 ## Nest the auth router

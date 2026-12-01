@@ -7,7 +7,17 @@ nestrs is available on [crates.io](https://crates.io/crates/nestrs). Add it to y
 
 ## Minimum supported Rust version
 
-nestrs requires **Rust 1.88** or later. Run `rustup update stable` to ensure your toolchain is current before adding the dependency.
+nestrs requires **Rust 1.89** or later. Run `rustup update stable` to ensure your toolchain is current before adding the dependency.
+
+## Upgrading from 1.7.1
+
+2.0.0 is a major release. Three behavior changes affect existing apps:
+
+- **MongoDB.** The `mongo` feature and `nestrs-mongodb` use `bson` 3 and `mongodb` 3.10 with the `bson-3` feature. A direct `mongodb` dependency needs that feature so it resolves the same `bson` 3 line.
+- **`Manage` grants.** A narrower grant is no longer treated as `Manage`. `#[check_policies("manage:…")]` and `can(&Action::Manage, …)` require a `Manage` grant.
+- **Idempotency and response masking.** An `Idempotency-Key` is partitioned by every `Authorization` and `Cookie` value and is replayed only when method, path, query, and body match. Response masking withholds fields and arrays the principal cannot `read`.
+
+Details are in `CHANGELOG.md` under 2.0.0.
 
 ## Adding nestrs to your project
 
@@ -17,7 +27,7 @@ nestrs depends on tokio for its async runtime. You must enable the `macros` and 
 
 ```toml Cargo.toml
 [dependencies]
-nestrs = "1.7.1"
+nestrs = "2.0.0"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
@@ -53,7 +63,7 @@ async fn main() {
 nestrs has a `default = []` feature set — nothing optional is enabled unless you ask for it. Enable features by adding them to the `features` list on the `nestrs` dependency:
 
 ```toml
-nestrs = { version = "1.7.1", features = ["openapi", "cache-redis"] }
+nestrs = { version = "2.0.0", features = ["openapi", "cache-redis"] }
 ```
 
 The table below lists every available feature flag and what it adds to your project.
@@ -136,13 +146,13 @@ The table below lists every available feature flag and what it adds to your proj
 
 ```toml Minimal API
 [dependencies]
-nestrs = "1.7.1"
+nestrs = "2.0.0"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
 ```toml REST API with OpenAPI
 [dependencies]
-nestrs = { version = "1.7.1", features = ["openapi"] }
+nestrs = { version = "2.0.0", features = ["openapi"] }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 serde = { version = "1", features = ["derive"] }
 validator = { version = "0.20", features = ["derive"] }
@@ -150,7 +160,7 @@ validator = { version = "0.20", features = ["derive"] }
 
 ```toml Full-stack with auth
 [dependencies]
-nestrs = { version = "1.7.1", features = ["openapi", "session-redis", "csrf", "database-sqlx"] }
+nestrs = { version = "2.0.0", features = ["openapi", "session-redis", "csrf", "database-sqlx"] }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 serde = { version = "1", features = ["derive"] }
 validator = { version = "0.20", features = ["derive"] }
@@ -158,25 +168,25 @@ validator = { version = "0.20", features = ["derive"] }
 
 ```toml Microservices with NATS
 [dependencies]
-nestrs = { version = "1.7.1", features = ["microservices-nats"] }
+nestrs = { version = "2.0.0", features = ["microservices-nats"] }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
 ```toml GraphQL with WebSockets
 [dependencies]
-nestrs = { version = "1.7.1", features = ["graphql", "ws"] }
+nestrs = { version = "2.0.0", features = ["graphql", "ws"] }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
 ```toml Observability with OpenTelemetry
 [dependencies]
-nestrs = { version = "1.7.1", features = ["otel"] }
+nestrs = { version = "2.0.0", features = ["otel"] }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
 ```toml Reliability, workflows & AI
 [dependencies]
-nestrs = { version = "1.7.1", features = [
+nestrs = { version = "2.0.0", features = [
   "resilience", "idempotency", "outbox", "locks",
   "mail", "webhooks", "workflows", "ai",
 ] }

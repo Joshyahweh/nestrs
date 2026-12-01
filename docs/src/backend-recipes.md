@@ -35,8 +35,8 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-nestrs = "1.7.1"
-nestrs-prisma = { version = "1.7.1", features = ["sqlx", "sqlx-postgres"] }
+nestrs = "2.0.0"
+nestrs-prisma = { version = "2.0.0", features = ["sqlx", "sqlx-postgres"] }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 async-trait = "0.1"
 serde = { version = "1", features = ["derive"] }
@@ -47,8 +47,8 @@ sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio",
 ### A.2 Same stack + OpenAPI + JSON
 
 ```toml
-nestrs = { version = "1.7.1", features = ["openapi"] }
-nestrs-openapi = "1.7.1"
+nestrs = { version = "2.0.0", features = ["openapi"] }
+nestrs-openapi = "2.0.0"
 utoipa = { version = "5", features = ["axum_extras"] }
 ```
 
@@ -57,7 +57,7 @@ Wire **[OpenAPI](openapi-http.md)** on [`NestApplication`](appendix-api-cookbook
 ### A.3 MySQL variant (feature swap only)
 
 ```toml
-nestrs-prisma = { version = "1.7.1", features = ["sqlx", "sqlx-mysql"] }
+nestrs-prisma = { version = "2.0.0", features = ["sqlx", "sqlx-mysql"] }
 ```
 
 `DATABASE_URL` example: `mysql://user:pass@localhost:3306/mydb`
@@ -65,7 +65,7 @@ nestrs-prisma = { version = "1.7.1", features = ["sqlx", "sqlx-mysql"] }
 ### A.4 SQLite local / CI (matches [`examples/hello-app`](../../examples/hello-app))
 
 ```toml
-nestrs-prisma = { version = "1.7.1", features = ["sqlx", "sqlx-sqlite"] }
+nestrs-prisma = { version = "2.0.0", features = ["sqlx", "sqlx-sqlite"] }
 sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "macros", "sqlite"] }
 ```
 
@@ -283,7 +283,7 @@ curl -s "http://127.0.0.1:3000/api/v1/users/"
 
 The repository ships a full **end-to-end** example at:
 
-**[`nestrs-prisma/examples/quickstart.rs`](../../nestrs-prisma/examples/quickstart.rs)** (also on GitHub: `nestrs-prisma/examples/quickstart.rs` on tag **`v1.7.1`**).
+**[`nestrs-prisma/examples/quickstart.rs`](../../nestrs-prisma/examples/quickstart.rs)** (also on GitHub: `nestrs-prisma/examples/quickstart.rs` on tag **`v2.0.0`**).
 
 It demonstrates:
 
@@ -646,9 +646,9 @@ Expose **`GET /users?skip=&take=`** via **`ValidatedQuery`** and return **`Json<
 
 ```toml
 [dependencies]
-nestrs = { version = "1.7.1", features = ["mongo"] }
+nestrs = { version = "2.0.0", features = ["mongo"] }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
-mongodb = "3"
+mongodb = { version = "3.10", features = ["bson-3"] }
 bson = "3"
 futures-util = { version = "0.3", features = ["sink"] }
 serde = { version = "1", features = ["derive"] }
@@ -656,6 +656,8 @@ validator = { version = "0.20", features = ["derive"] }
 ```
 
 For **`mongodb+srv://`** connection strings (SRV DNS resolution), add **`mongo-dns`** alongside **`mongo`**: `features = ["mongo", "mongo-dns"]`.
+
+On 2.0.0 a direct **`mongodb`** dependency must be **`mongodb` 3.10** with **`features = ["bson-3"]`** so it shares **`bson` 3** with **`nestrs-mongodb`**.
 
 ### B.2 Bootstrap URI
 
@@ -972,8 +974,8 @@ Then **`GET /:id`** can **`find_one`** into **`ProfileDoc`** and serialize **`id
 ### C.1 `Cargo.toml`
 
 ```toml
-nestrs = { version = "1.7.1", features = ["graphql"] }
-nestrs-prisma = { version = "1.7.1", features = ["sqlx", "sqlx-postgres"] }
+nestrs = { version = "2.0.0", features = ["graphql"] }
+nestrs-prisma = { version = "2.0.0", features = ["sqlx", "sqlx-postgres"] }
 async-graphql = "=7.0.17"
 async-trait = "0.1"
 serde = { version = "1", features = ["derive"] }
@@ -1258,8 +1260,8 @@ Keep **thin resolvers**; put transaction boundaries in a **`UserRepository`** `#
 ### D.1 `Cargo.toml`
 
 ```toml
-nestrs = { version = "1.7.1", features = ["graphql", "mongo"] }
-mongodb = "3"
+nestrs = { version = "2.0.0", features = ["graphql", "mongo"] }
+mongodb = { version = "3.10", features = ["bson-3"] }
 bson = "3"
 async-graphql = "=7.0.17"
 futures-util = { version = "0.3", features = ["sink"] }
@@ -1578,8 +1580,8 @@ Add **`#[derive(Debug, serde::Deserialize, serde::Serialize)]`** on **`ProfileDo
 ### E.1 `Cargo.toml`
 
 ```toml
-nestrs = { version = "1.7.1", features = ["microservices", "microservices-grpc"] }
-nestrs-prisma = { version = "1.7.1", features = ["sqlx", "sqlx-postgres"] }
+nestrs = { version = "2.0.0", features = ["microservices", "microservices-grpc"] }
+nestrs-prisma = { version = "2.0.0", features = ["sqlx", "sqlx-postgres"] }
 async-trait = "0.1"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
@@ -1960,16 +1962,16 @@ All transports deserialize the same **`WireRequest`** JSON (**[`wire`](https://d
 
 ```toml
 # NATS micro listener + NATS client in another crate
-nestrs = { version = "1.7.1", features = ["microservices", "microservices-nats"] }
+nestrs = { version = "2.0.0", features = ["microservices", "microservices-nats"] }
 
 # Redis micro listener
-nestrs = { version = "1.7.1", features = ["microservices", "microservices-redis"] }
+nestrs = { version = "2.0.0", features = ["microservices", "microservices-redis"] }
 
 # RabbitMQ work-queue listener
-nestrs = { version = "1.7.1", features = ["microservices", "microservices-rabbitmq"] }
+nestrs = { version = "2.0.0", features = ["microservices", "microservices-rabbitmq"] }
 
 # Kafka transport (client) — enable kafka on nestrs-microservices transitively
-nestrs = { version = "1.7.1", features = ["microservices", "microservices-kafka"] }
+nestrs = { version = "2.0.0", features = ["microservices", "microservices-kafka"] }
 ```
 
 Match **exactly one** broker feature set per binary unless you know how layers compose.

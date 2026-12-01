@@ -3,7 +3,7 @@
 LDAP simple-bind adapter (NestJS `passport-ldap` analogue).
 
 ```toml
-nestrs-ldap = "1.7.1"
+nestrs-ldap = "2.0.0"
 ```
 
 ```rust,ignore

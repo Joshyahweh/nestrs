@@ -7,6 +7,21 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-01
+
+Major release. Every crate that shared `1.7.1` is now `2.0.0`. The workspace MSRV stays **1.89**. `serial_test` stays on **3.x**.
+
+### Breaking
+
+- **MongoDB / BSON.** `nestrs-mongodb` depends on `mongodb` 3.10 with the `bson-3` feature and on `bson` 3.1, and it re-exports both crates. The `mongo` feature on `nestrs` re-exports `MongoRepository`, whose public methods take and return `bson` 3 documents. Apps on the `mongo` feature, or that name `nestrs_mongodb::bson` / `nestrs_mongodb::mongodb`, update to `bson` 3 and `mongodb` 3.10 with `features = ["bson-3"]`.
+- **`Manage` grants.** `Action::matches` no longer treats a narrower grant as `Manage`. `#[check_policies("manage:…")]` and `can(&Action::Manage, …)` require a `Manage` grant. A grant on one subject no longer satisfies another subject's conditions.
+- **Idempotency keys.** The store key includes a hash of every `Authorization` and `Cookie` value. A completed key is replayed only when method, path, query, and body match. A mismatch is **409** `IDEMPOTENCY_KEY_MISMATCH` and does not return the cached body. A body over `max_body_bytes` (default 2 MiB) is **413** and the handler does not run.
+- **Response masking.** A typed object the principal cannot `read` keeps only `"type"`. Arrays on a denied object stay only when they hold a nested subject; scalar elements and untyped objects inside those arrays are removed. Masking judges the object itself, so a nested `attributes` object cannot satisfy the condition while sibling fields stay in the payload. Bodies over `MaskingConfig::max_body_bytes`, and `application/json` bodies `serde_json` cannot parse, are withheld.
+
+### Changed
+
+- Feature `otel` uses `opentelemetry`, `opentelemetry_sdk`, `opentelemetry-otlp`, and `opentelemetry-appender-tracing` 0.33.1, and `tracing-opentelemetry` 0.34.0.
+
 ### Security
 
 - Lock `curve25519-dalek` 5.1.0 (RUSTSEC-2026-0620). The AVX-512 backend could
@@ -42,7 +57,7 @@ and this project follows [Semantic Versioning](https://semver.org/).
 - **`nestrs-mcp`**: require `rmcp` >= 3.9 so the lockfile can no longer resolve
   3.6.0. That release is RUSTSEC-2026-0457 (OAuth client SSRF: host strings
   were checked, resolved addresses were not) and RUSTSEC-2026-0462 (Streamable
-  HTTP clients buffered response bodies with no limit). Locked at 3.11.0.
+  HTTP clients buffered response bodies with no limit). Locked at 3.12.0.
 - Lock `url` 2.5.9 (RUSTSEC-2026-0592). `Url::origin()` could overflow the
   stack on nested `blob:` URLs; 2.5.8 was the version in the tree.
 - `cargo audit` ignores RUSTSEC-2026-0459 (`libsqlite3-sys` 0.30.1 via

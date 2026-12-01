@@ -8,13 +8,13 @@ Persist step results, resume after process restart, and park for **human approva
 
 ```toml
 [dependencies]
-nestrs-workflows = "1.7.1"
+nestrs-workflows = "2.0.0"
 ```
 
 Or via the umbrella (also enables `outbox` + `locks`):
 
 ```toml
-nestrs = { version = "1.7.1", features = ["workflows"] }
+nestrs = { version = "2.0.0", features = ["workflows"] }
 ```
 
 ## Register
@@ -74,7 +74,7 @@ A new `WorkflowsService` sharing the same `WorkflowStore` resumes from persisted
 
 - Guide: [Workflows](https://github.com/Joshyahweh/nestrs/blob/main/mintlify-docs/ecosystem/workflows.mdx)
 - Hub: [Reliability](https://github.com/Joshyahweh/nestrs/blob/main/mintlify-docs/guides/reliability.mdx)
-- rustdoc: <https://docs.rs/nestrs-workflows/1.7.1>
+- rustdoc: <https://docs.rs/nestrs-workflows/2.0.0>
 - Lab: `cargo run -p lab --bin lab9_nestjs12`
 
 ## License

@@ -8,15 +8,15 @@ HTML-escaped `{{placeholders}}`, pluggable transports, and an **in-memory inbox*
 
 ```toml
 [dependencies]
-nestrs-mail = "1.7.1"
+nestrs-mail = "2.0.0"
 ```
 
 Or via the umbrella:
 
 ```toml
-nestrs = { version = "1.7.1", features = ["mail"] }
+nestrs = { version = "2.0.0", features = ["mail"] }
 # HTTP transport:
-# nestrs-mail = { version = "1.7.1", features = ["http"] }
+# nestrs-mail = { version = "2.0.0", features = ["http"] }
 ```
 
 ## Register & send
@@ -70,7 +70,7 @@ async fn welcome(mail: Arc<MailService>) {
 ## Docs
 
 - Guide: [Mail](https://github.com/Joshyahweh/nestrs/blob/main/mintlify-docs/ecosystem/mail.mdx)
-- rustdoc: <https://docs.rs/nestrs-mail/1.7.1>
+- rustdoc: <https://docs.rs/nestrs-mail/2.0.0>
 - Lab: `cargo run -p lab --bin lab9_nestjs12`
 
 ## License

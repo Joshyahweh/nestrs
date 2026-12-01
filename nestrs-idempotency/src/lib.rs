@@ -35,7 +35,7 @@
 //!
 //! Umbrella feature: `nestrs` / `idempotency` → `nestrs::idempotency`.
 
-#![doc(html_root_url = "https://docs.rs/nestrs-idempotency/1.7.1")]
+#![doc(html_root_url = "https://docs.rs/nestrs-idempotency/2.0.0")]
 
 mod middleware;
 mod module;

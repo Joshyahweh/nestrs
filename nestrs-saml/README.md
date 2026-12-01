@@ -6,5 +6,5 @@ Builds the IdP redirect; you validate `SAMLResponse` via
 `SamlResponseValidator` (samael, xmlsec, or your IdP SDK).
 
 ```toml
-nestrs-saml = "1.7.1"
+nestrs-saml = "2.0.0"
 ```

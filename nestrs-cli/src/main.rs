@@ -204,7 +204,7 @@ fn create_new_workspace(name: &str, no_git: bool, strict: bool) -> Result<(), St
     )
     .map_err(|e| e.to_string())?;
 
-    let api_toml = "[package]\nname = \"api\"\nversion.workspace = true\nedition.workspace = true\n\n[dependencies]\nnestrs = \"1\"\nshared = { path = \"../../crates/shared\" }\ntokio = { version = \"1\", features = [\"macros\", \"rt-multi-thread\"] }\n";
+    let api_toml = "[package]\nname = \"api\"\nversion.workspace = true\nedition.workspace = true\n\n[dependencies]\nnestrs = \"2.0.0\"\nshared = { path = \"../../crates/shared\" }\ntokio = { version = \"1\", features = [\"macros\", \"rt-multi-thread\"] }\n";
     fs::write(root.join("apps/api/Cargo.toml"), api_toml).map_err(|e| e.to_string())?;
     let deny = if strict {
         "#![deny(unsafe_code)]\n\n"
@@ -242,7 +242,7 @@ fn create_new_app(name: &str, no_git: bool, strict: bool) -> Result<(), String> 
     fs::create_dir_all(root.join("src")).map_err(|e| e.to_string())?;
 
     let cargo_toml = format!(
-        "[package]\nname = \"{name}\"\nversion = \"0.1.0\"\nedition = \"2021\"\n\n[dependencies]\nnestrs = \"0.1\"\ntokio = {{ version = \"1\", features = [\"macros\", \"rt-multi-thread\"] }}\nserde = {{ version = \"1\", features = [\"derive\"] }}\n\n[profile.release]\nopt-level = 3\nlto = \"thin\"\ncodegen-units = 1\nstrip = \"symbols\"\npanic = \"abort\"\n"
+        "[package]\nname = \"{name}\"\nversion = \"0.1.0\"\nedition = \"2021\"\n\n[dependencies]\nnestrs = \"2.0.0\"\ntokio = {{ version = \"1\", features = [\"macros\", \"rt-multi-thread\"] }}\nserde = {{ version = \"1\", features = [\"derive\"] }}\n\n[profile.release]\nopt-level = 3\nlto = \"thin\"\ncodegen-units = 1\nstrip = \"symbols\"\npanic = \"abort\"\n"
     );
     fs::write(root.join("Cargo.toml"), cargo_toml).map_err(|e| e.to_string())?;
 
@@ -290,7 +290,7 @@ fn create_new_lib(name: &str, no_git: bool, strict: bool) -> Result<(), String> 
     fs::create_dir_all(root.join("src")).map_err(|e| e.to_string())?;
 
     let cargo_toml = format!(
-        "[package]\nname = \"{name}\"\nversion = \"0.1.0\"\nedition = \"2021\"\n\n[dependencies]\nnestrs = \"0.1\"\nserde = {{ version = \"1\", features = [\"derive\"] }}\n\n[profile.release]\nopt-level = 3\nlto = \"thin\"\ncodegen-units = 1\nstrip = \"symbols\"\npanic = \"abort\"\n"
+        "[package]\nname = \"{name}\"\nversion = \"0.1.0\"\nedition = \"2021\"\n\n[dependencies]\nnestrs = \"2.0.0\"\nserde = {{ version = \"1\", features = [\"derive\"] }}\n\n[profile.release]\nopt-level = 3\nlto = \"thin\"\ncodegen-units = 1\nstrip = \"symbols\"\npanic = \"abort\"\n"
     );
     fs::write(root.join("Cargo.toml"), cargo_toml).map_err(|e| e.to_string())?;
 

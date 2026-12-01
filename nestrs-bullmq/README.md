@@ -6,7 +6,7 @@ workers (or other BullMQ consumers) must share the same Redis keys.
 nestrs `QueuesModule` + `queues-redis` stays the in-process / LPUSH-BRPOP path.
 
 ```toml
-nestrs-bullmq = "1.7.1"
+nestrs-bullmq = "2.0.0"
 ```
 
 ```rust,ignore

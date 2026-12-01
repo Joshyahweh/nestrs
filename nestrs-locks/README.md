@@ -8,15 +8,15 @@ Use for **single-runner cron**, leader election–style critical sections, and a
 
 ```toml
 [dependencies]
-nestrs-locks = "1.7.1"
+nestrs-locks = "2.0.0"
 ```
 
 Or via the umbrella:
 
 ```toml
-nestrs = { version = "1.7.1", features = ["locks"] }
+nestrs = { version = "2.0.0", features = ["locks"] }
 # Redis backend (optional):
-# nestrs-locks = { version = "1.7.1", features = ["cache-redis"] }
+# nestrs-locks = { version = "2.0.0", features = ["cache-redis"] }
 ```
 
 ## Register
@@ -63,7 +63,7 @@ async fn reconcile() {}
 ## Docs
 
 - Guide: [Locks](https://github.com/Joshyahweh/nestrs/blob/main/mintlify-docs/ecosystem/locks.mdx)
-- rustdoc: <https://docs.rs/nestrs-locks/1.7.1>
+- rustdoc: <https://docs.rs/nestrs-locks/2.0.0>
 - Lab: `cargo run -p lab --bin lab9_nestjs12`
 
 ## License

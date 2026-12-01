@@ -226,7 +226,7 @@ serde_yaml = "0.9"
 ## need hot-reload pay no compile cost.
 notify = { version = "6.1", optional = true }
 opentelemetry = { version = "0.32.0", features = ["trace"], optional = true }
-opentelemetry_sdk = { version = "0.32.1", features = ["rt-tokio"], optional = true }
+opentelemetry_sdk = { version = "0.33.1", features = ["rt-tokio"], optional = true }
 opentelemetry-otlp = { version = "0.32.0", default-features = false, features = ["trace", "metrics", "logs", "grpc-tonic"], optional = true }
 tracing-opentelemetry = { version = "0.33.0", default-features = false, optional = true }
 # Bridges the `tracing` facade to the OTLP logger provider: with
@@ -275,7 +275,7 @@ wiremock = "0.6"
 # In-memory OTel metric/log exporters for offline bridge tests
 # (`tests/otel_metrics.rs` + in-module tests). Feature-unifies with the
 # optional main dependency whenever the `otel` feature is enabled.
-opentelemetry_sdk = { version = "0.32.1", features = ["testing"] }
+opentelemetry_sdk = { version = "0.33.1", features = ["testing"] }
 
 [[bench]]
 name = "router_hot_path"

@@ -7,7 +7,7 @@ This crate does **not** vendor Better Auth plugins. Build `BetterAuth` upstream,
 call `auth.axum_router()`, then:
 
 ```toml
-nestrs-better-auth = "1.7.1"
+nestrs-better-auth = "2.0.0"
 ```
 
 ```rust,ignore

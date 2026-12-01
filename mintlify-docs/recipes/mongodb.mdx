@@ -13,10 +13,11 @@ that reads `#[schema(...)]` / `#[prop(...)]` attributes, and the same
 
 ```toml
 [dependencies]
-nestrs = { version = "1.7.1", features = ["mongo"] }
-nestrs-mongodb = "1.7.1"
+nestrs = { version = "2.0.0", features = ["mongo"] }
+nestrs-mongodb = "2.0.0"
 serde = { version = "1", features = ["derive"] }
-bson = "2"
+bson = "3"
+mongodb = { version = "3.10", features = ["bson-3"] }
 ```
 
 The `mongo` feature on the umbrella re-exports the `nestrs-mongodb` types so
@@ -170,7 +171,7 @@ two names should match in single-database apps.
 
 ## Feature flags
 
-- `default = []` — TLS via `rustls`, BSON `compat-3-0-0` codec.
+- `default = []` — TLS via `rustls`, BSON 3 (`mongodb` feature `bson-3`, codec `compat-3-3-0`).
 - `dns-resolver` — `mongodb+srv://` Atlas-style seed lists (pulls
   `hickory-*`).
 - `all` — convenience feature for everything.

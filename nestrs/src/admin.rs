@@ -5,7 +5,7 @@
 //! Enable with the `admin` Cargo feature:
 //!
 //! ```toml
-//! nestrs = { version = "1.3.0", features = ["admin"] }
+//! nestrs = { version = "2.0.0", features = ["admin"] }
 //! ```
 //!
 //! Then on the application:

@@ -13,7 +13,7 @@ public symbol at the same path, so existing code keeps compiling unchanged.
 
 ```toml
 [dependencies]
-nestrs-health = "1.7.1"
+nestrs-health = "2.0.0"
 ```
 
 ## Surface

@@ -41,7 +41,7 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-nestrs = "1.7.1"
+nestrs = "2.0.0"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 

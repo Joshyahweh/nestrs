@@ -30,7 +30,7 @@
 //!
 //! **Docs:** mdBook **Security** (`docs/src/security.md`).
 
-#![doc(html_root_url = "https://docs.rs/nestrs-security/1.7.1")]
+#![doc(html_root_url = "https://docs.rs/nestrs-security/2.0.0")]
 
 mod auth;
 mod helmet;

@@ -8,9 +8,11 @@ NestJS-style **modules, controllers, dependency injection, and HTTP routes** on 
 
 ```toml
 [dependencies]
-nestrs = "1.7.1"
+nestrs = "2.0.0"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
+
+2.0.0 is a major release. Mongo apps update to `bson` 3 and `mongodb` 3.10 with the `bson-3` feature. `Manage` grants, idempotency key partitioning, and response masking changed. See the workspace `CHANGELOG.md`.
 
 ### Popular features
 

@@ -19,7 +19,7 @@
 //!
 //! Umbrella feature: `nestrs` / `outbox` → `nestrs::outbox`.
 
-#![doc(html_root_url = "https://docs.rs/nestrs-outbox/1.7.1")]
+#![doc(html_root_url = "https://docs.rs/nestrs-outbox/2.0.0")]
 
 mod module;
 mod options;

@@ -5,7 +5,7 @@ Express/Fastify on Lambda; nestrs is Axum-only (ADR-0001), so this crate is
 the serverless adapter.
 
 ```toml
-nestrs-lambda = "1.7.1"
+nestrs-lambda = "2.0.0"
 ```
 
 ```rust,ignore

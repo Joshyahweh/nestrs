@@ -4,7 +4,7 @@
 `passport`. Use with `AuthStrategyGuard` / `PassportGuard`.
 
 ```toml
-nestrs-auth-strategy = "1.7.1"
+nestrs-auth-strategy = "2.0.0"
 ```
 
 ```rust,ignore

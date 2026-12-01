@@ -8,14 +8,14 @@ Sign outbound payloads, verify inbound requests on the **raw body**, and optiona
 
 ```toml
 [dependencies]
-nestrs-webhooks = "1.7.1"
+nestrs-webhooks = "2.0.0"
 # pulls nestrs-outbox for optional durable dispatch
 ```
 
 Or via the umbrella:
 
 ```toml
-nestrs = { version = "1.7.1", features = ["webhooks"] }
+nestrs = { version = "2.0.0", features = ["webhooks"] }
 # enables `outbox` as well
 ```
 
@@ -76,7 +76,7 @@ verify_standard_webhook(
 
 - Guide: [Webhooks](https://github.com/Joshyahweh/nestrs/blob/main/mintlify-docs/ecosystem/webhooks.mdx)
 - Security: [reliability-security](https://github.com/Joshyahweh/nestrs/blob/main/docs/src/reliability-security.md)
-- rustdoc: <https://docs.rs/nestrs-webhooks/1.7.1>
+- rustdoc: <https://docs.rs/nestrs-webhooks/2.0.0>
 - Lab: `cargo run -p lab --bin lab9_nestjs12`
 
 ## License

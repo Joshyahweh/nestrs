@@ -21,7 +21,7 @@
 //! ```
 //!
 //! Umbrella feature: `nestrs` / `mail` → `nestrs::mail`.
-#![doc(html_root_url = "https://docs.rs/nestrs-mail/1.7.1")]
+#![doc(html_root_url = "https://docs.rs/nestrs-mail/2.0.0")]
 
 mod module;
 mod options;

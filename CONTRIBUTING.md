@@ -8,7 +8,7 @@ This guide keeps contributions consistent, reviewable, and safe for production h
 
 ### Prerequisites
 
-- Rust toolchain `1.88+` (MSRV is `1.88`, edition is `2021`; CI also runs stable/beta)
+- Rust toolchain `1.89+` (MSRV is `1.89`, edition is `2021`; CI also runs stable/beta)
 - Python 3 (for benchmark/report scripts)
 - Optional: `k6` and `wrk` for load testing
 

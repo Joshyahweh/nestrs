@@ -1,6 +1,6 @@
 //! LDAP bind adapter — NestJS `passport-ldap` analogue.
 
-#![doc(html_root_url = "https://docs.rs/nestrs-ldap/1.7.1")]
+#![doc(html_root_url = "https://docs.rs/nestrs-ldap/2.0.0")]
 
 use ldap3::{LdapConnAsync, LdapError};
 

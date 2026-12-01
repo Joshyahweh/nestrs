@@ -10,8 +10,8 @@ Full chapter: **[Recipe B in backend-recipes.md](https://github.com/Joshyahweh/n
 ## Dependencies
 
 ```toml
-nestrs = { version = "1.7.1", features = ["mongo"] }
-mongodb = "3"
+nestrs = { version = "2.0.0", features = ["mongo"] }
+mongodb = { version = "3.10", features = ["bson-3"] }
 bson = "3"
 futures-util = { version = "0.3", features = ["sink"] }
 serde = { version = "1", features = ["derive"] }

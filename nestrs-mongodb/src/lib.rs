@@ -13,7 +13,7 @@
 //! - [`error`] — [`MongoError`].
 //!
 //! Feature flags:
-//! - `default = []` — TLS via `rustls`, BSON `compat-3-0-0` codec.
+//! - `default = []` — TLS via `rustls`, BSON 3 (`mongodb` feature `bson-3`, codec `compat-3-3-0`).
 //! - `dns-resolver` — `mongodb+srv://` Atlas-style seed lists (pulls `hickory-*`).
 //! - `all` — convenience feature for everything.
 

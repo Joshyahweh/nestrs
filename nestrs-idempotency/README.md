@@ -8,15 +8,15 @@ Safe retries for POSTs and other mutating routes: the first caller runs the hand
 
 ```toml
 [dependencies]
-nestrs-idempotency = "1.7.1"
+nestrs-idempotency = "2.0.0"
 ```
 
 Or via the umbrella:
 
 ```toml
-nestrs = { version = "1.7.1", features = ["idempotency"] }
+nestrs = { version = "2.0.0", features = ["idempotency"] }
 # Redis-backed store (optional):
-# nestrs-idempotency = { version = "1.7.1", features = ["cache-redis"] }
+# nestrs-idempotency = { version = "2.0.0", features = ["cache-redis"] }
 ```
 
 ## Register
@@ -79,7 +79,7 @@ Mount `idempotency_middleware` on mutating routes (or globally) so the store see
 ## Docs
 
 - Guide: [Idempotency](https://github.com/Joshyahweh/nestrs/blob/main/mintlify-docs/ecosystem/idempotency.mdx)
-- rustdoc: <https://docs.rs/nestrs-idempotency/1.7.1>
+- rustdoc: <https://docs.rs/nestrs-idempotency/2.0.0>
 - Lab: `cargo run -p lab --bin lab9_nestjs12`
 
 ## License

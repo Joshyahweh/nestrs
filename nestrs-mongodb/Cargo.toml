@@ -11,8 +11,8 @@ keywords = ["mongodb", "mongoose", "orm", "nest", "axum"]
 categories = ["database", "api-bindings", "web-programming"]
 
 [dependencies]
-nestrs-core = { path = "../nestrs-core", version = "1.7.1" }
-nestrs-macros = { path = "../nestrs-macros", version = "1.7.1" }
+nestrs-core = { path = "../nestrs-core", version = "2.0.0" }
+nestrs-macros = { path = "../nestrs-macros", version = "2.0.0" }
 mongodb = { version = "3.10.2", default-features = false, features = ["compat-3-3-0", "bson-3", "rustls-tls"] }
 bson = { version = "3.1.0", features = ["serde"] }
 serde = { version = "1", features = ["derive"] }

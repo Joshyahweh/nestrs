@@ -37,7 +37,7 @@ NestJS-like API framework for Rust built on Axum and Tower.
 ## Ownership and release
 
 - Maintainer / code owner: @Joshyahweh
-- Current workspace version: `1.7.1` (from `VERSION` and workspace package settings) — a minor release on the 1.0 stable contract; the public API is covered by full semver (see `STABILITY.md`)
+- Current workspace version: `2.0.0` (from `VERSION` and workspace package settings) — a major release on the stable contract. Mongo apps update to `bson` 3 and `mongodb` 3.10 with the `bson-3` feature. `Manage` grants, idempotency key partitioning, and response masking changed; see `CHANGELOG.md`. The public API is covered by full semver (see `STABILITY.md`)
 - Release notes template: `.github/release-template.md`
 - Changelog: `CHANGELOG.md`
 - Contribution guide: `CONTRIBUTING.md`
@@ -49,7 +49,7 @@ NestJS-like API framework for Rust built on Axum and Tower.
 ## Toolchain policy
 
 - Rust edition: `2021` (workspace-level)
-- MSRV: `1.88` (tested in CI as `1.88.0`)
+- MSRV: `1.89` (tested in CI as `1.89.0`)
 - CI matrix: MSRV + `stable` + `beta`
 - Contributor note: keep new crates on `edition.workspace = true` and `rust-version.workspace = true` unless there is a documented exception
 

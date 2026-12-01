@@ -28,32 +28,31 @@ pub trait Document:
     fn collection_name() -> &'static str;
 
     /// Convert into a raw `bson::Document`. The default impl delegates to
-    /// `bson::to_document`; override only if you need full control over the
-    /// BSON shape (rare — usually `#[serde(rename = "...")]` is enough).
-    fn to_bson(&self) -> Result<BsonDoc, bson::ser::Error>
+    /// `bson::serialize_to_document`; override only if you need full control
+    /// over the BSON shape (rare — usually `#[serde(rename = "...")]` is enough).
+    fn to_bson(&self) -> Result<BsonDoc, bson::error::Error>
     where
         Self: serde::Serialize,
     {
-        bson::to_document(self)
+        bson::serialize_to_document(self)
     }
 
     /// Build from a raw `bson::Document`. The default impl delegates to
-    /// `bson::from_document`.
-    fn from_bson(doc: &BsonDoc) -> Result<Self, bson::de::Error>
+    /// `bson::deserialize_from_document`.
+    fn from_bson(doc: &BsonDoc) -> Result<Self, bson::error::Error>
     where
         Self: for<'de> serde::Deserialize<'de>,
     {
-        let owned = doc.clone();
-        bson::from_document(owned)
+        bson::deserialize_from_document(doc.clone())
     }
 
     /// Convert into a generic `Bson` value (used when the field type is
     /// `Bson` itself). Default impl serializes via `serde`.
-    fn to_bson_value(&self) -> Result<Bson, bson::ser::Error>
+    fn to_bson_value(&self) -> Result<Bson, bson::error::Error>
     where
         Self: serde::Serialize,
     {
-        bson::to_bson(self)
+        bson::serialize_to_bson(self)
     }
 }
 

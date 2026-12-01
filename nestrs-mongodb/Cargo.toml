@@ -14,7 +14,7 @@ categories = ["database", "api-bindings", "web-programming"]
 nestrs-core = { path = "../nestrs-core", version = "1.7.1" }
 nestrs-macros = { path = "../nestrs-macros", version = "1.7.1" }
 mongodb = { version = "3", default-features = false, features = ["compat-3-0-0", "rustls-tls"] }
-bson = "2"
+bson = "3"
 serde = { version = "1", features = ["derive"] }
 axum.workspace = true
 tokio.workspace = true

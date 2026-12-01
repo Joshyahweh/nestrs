@@ -9,6 +9,17 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ### Security
 
+- Lock `curve25519-dalek` 5.1.0 (RUSTSEC-2026-0620). The AVX-512 backend could
+  return a wrong scalar multiplication for an attacker-chosen point; 4.1.3 was
+  the version in the tree. `ed25519-dalek` 3 and `jsonwebtoken` 12
+  (`rust-version` 1.88) are the first published line that accepts
+  `curve25519-dalek` >= 5.1.0. `pkcs8` 0.11 matches that Ed25519 key API.
+  `async-nats` keeps the other 0.47 default features and leaves `nkeys` off:
+  `nkeys` 0.4.5 still pins `ed25519-dalek` 2, and no published release accepts
+  `curve25519-dalek` 5.1.0. The NATS transport connects with a URL only.
+- Drop the `cargo audit` ignore for RUSTSEC-2026-0387. `jsonwebtoken` 12 moves
+  `p256` / `p384` onto elliptic-curve 0.14, and `crypto-bigint` 0.7.11
+  replaces the vulnerable 0.5.5 line.
 - Lock `cookie` 0.18.3 (RUSTSEC-2026-0594). Private-cookie nonces drawn from
   `rand::thread_rng()` can repeat after `fork()` and break AES-GCM sealing;
   0.18.2 was the version in the tree. `tower-cookies` 0.10 allows `^0.18`, and

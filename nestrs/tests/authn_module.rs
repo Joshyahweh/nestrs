@@ -186,7 +186,7 @@ async fn jwt_service_verify_rejects_wrong_algorithm() {
     // jsonwebtoken must reject it because the validator pins EdDSA.
     use jsonwebtoken::{encode, EncodingKey, Header};
     let pem_bytes = test_keys().public_pem.as_bytes();
-    let hs = EncodingKey::from_secret(pem_bytes);
+    let hs = EncodingKey::from_secret(pem_bytes).expect("hmac secret");
     let bad = encode(
         &Header::new(Algorithm::HS256),
         &json!({ "sub": "x", "exp": now() + 600 }),

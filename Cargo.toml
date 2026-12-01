@@ -61,7 +61,23 @@ tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "signal
 proc-macro2 = "1"
 quote = "1"
 syn = { version = "2", features = ["full"] }
-jsonwebtoken = { version = "10.3", features = ["rust_crypto"] }
+jsonwebtoken = { version = "12", features = ["rust_crypto"] }
+# async-nats defaults include `nkeys`. nkeys 0.4.5 pins ed25519-dalek 2, which
+# pins curve25519-dalek ^4 (RUSTSEC-2026-0620, fixed in >= 5.1.0). No published
+# nkeys accepts that line. Keep every other 0.47 default feature.
+async-nats = { version = "0.47", default-features = false, features = [
+  "server_2_10",
+  "server_2_11",
+  "server_2_12",
+  "service",
+  "ring",
+  "jetstream",
+  "crypto",
+  "object-store",
+  "kv",
+  "websockets",
+  "nuid",
+] }
 argon2 = "0.5"
 
 [profile.bench]

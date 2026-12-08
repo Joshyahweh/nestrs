@@ -249,7 +249,7 @@ minijinja = { version = "2", optional = true, default-features = false, features
 tokio-util = { version = "0.7", features = ["io"], optional = true }
 jsonwebtoken = { workspace = true, optional = true }
 argon2 = { workspace = true, optional = true, features = ["rand"] }
-getrandom = { version = "0.2", optional = true }
+getrandom = { version = "0.4", optional = true }
 nestrs-oauth2 = { version = "2.0.0", path = "../nestrs-oauth2", optional = true, default-features = false, features = ["client", "resource-server", "guard"] }
 
 [dev-dependencies]

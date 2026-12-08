@@ -3951,7 +3951,7 @@ dependencies = [
  "redis",
  "serde",
  "serde_json",
- "thiserror 1.0.69",
+ "thiserror 2.0.21",
  "tokio",
 ]
 
@@ -4061,7 +4061,7 @@ name = "nestrs-ldap"
 version = "2.0.0"
 dependencies = [
  "ldap3",
- "thiserror 1.0.69",
+ "thiserror 2.0.21",
  "tokio",
 ]
 
@@ -4129,7 +4129,7 @@ dependencies = [
  "sqlx",
  "syn 2.0.119",
  "tempfile",
- "thiserror 1.0.69",
+ "thiserror 2.0.21",
  "tokio",
  "toml",
  "tracing",
@@ -4209,7 +4209,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2 0.10.9",
- "thiserror 1.0.69",
+ "thiserror 2.0.21",
  "tokio",
  "tower 0.5.3",
  "tracing",
@@ -4261,7 +4261,7 @@ dependencies = [
  "pastey",
  "serde",
  "sqlx",
- "thiserror 1.0.69",
+ "thiserror 2.0.21",
  "tokio",
  "tower 0.5.3",
  "uuid",
@@ -4355,7 +4355,7 @@ dependencies = [
  "serde",
  "serde_json",
  "tempfile",
- "thiserror 1.0.69",
+ "thiserror 2.0.21",
  "tokio",
  "tracing",
  "url",

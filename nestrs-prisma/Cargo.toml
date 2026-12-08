@@ -31,10 +31,10 @@ serde = { version = "1", features = ["derive"] }
 thiserror = "1"
 tokio = { workspace = true, optional = true }
 uuid = { version = "1", optional = true, features = ["v4"] }
-sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "tls-rustls-ring", "sqlite", "postgres", "mysql", "derive"], optional = true }
+sqlx = { version = "0.9", default-features = false, features = ["runtime-tokio", "tls-rustls-ring", "sqlite", "postgres", "mysql", "derive"], optional = true }
 
 [dev-dependencies]
 async-trait = "0.1"
-sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "tls-rustls-ring", "sqlite", "postgres", "mysql", "derive"] }
+sqlx = { version = "0.9", default-features = false, features = ["runtime-tokio", "tls-rustls-ring", "sqlite", "postgres", "mysql", "derive"] }
 tokio.workspace = true
 tower = { version = "0.5", features = ["util"] }

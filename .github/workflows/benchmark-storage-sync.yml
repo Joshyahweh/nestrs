@@ -52,7 +52,7 @@ jobs:
 
       - name: Configure AWS credentials (OIDC)
         if: inputs.provider == 's3'
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: ${{ secrets.AWS_ROLE_TO_ASSUME }}
           aws-region: ${{ secrets.AWS_REGION }}

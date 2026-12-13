@@ -17,4 +17,4 @@ schemars = { version = "1", default-features = false }
 # two distinct `Validate` traits — `ValidatedBody<T>` bounds on 0.20 while
 # the app's DTO derives 0.21, and the Handler impl fails to satisfy.
 validator = { version = "0.20", features = ["derive"] }
-sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "macros", "sqlite", "any"] }
+sqlx = { version = "0.9", default-features = false, features = ["runtime-tokio", "macros", "sqlite", "any"] }

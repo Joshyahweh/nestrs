@@ -12,7 +12,7 @@ categories = ["authentication", "network-programming"]
 
 [dependencies]
 ldap3 = { version = "0.11", default-features = false }
-thiserror = "1"
+thiserror = "2"
 tokio.workspace = true
 
 [dev-dependencies]

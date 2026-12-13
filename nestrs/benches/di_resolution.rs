@@ -1,6 +1,7 @@
 //! Micro-benchmark: singleton resolution from [`nestrs::core::ProviderRegistry`] after eager init.
 
-use criterion::{black_box, criterion_group, criterion_main, Criterion};
+use criterion::{criterion_group, criterion_main, Criterion};
+use std::hint::black_box;
 use nestrs::async_trait;
 use nestrs::core::{Injectable, ProviderRegistry};
 use std::sync::Arc;

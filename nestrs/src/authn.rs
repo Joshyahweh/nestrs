@@ -135,10 +135,10 @@ impl PasswordHasher for Argon2idPasswordHasher {
             )
             .map_err(|e| AuthError::unauthorized(format!("argon2 params: {e}")))?,
         );
-        // Generate 16 random bytes for the salt using getrandom (avoids the
+        // Generate 16 random bytes for the salt using getrandom::fill (avoids the
         // `rand_core`/`getrandom` feature tangle from `argon2::password_hash::rand_core`).
         let mut salt_bytes = [0u8; 16];
-        getrandom::getrandom(&mut salt_bytes)
+        getrandom::fill(&mut salt_bytes)
             .map_err(|e| AuthError::unauthorized(format!("salt rng: {e}")))?;
         let salt = SaltString::encode_b64(&salt_bytes)
             .map_err(|e| AuthError::unauthorized(format!("salt encode: {e}")))?;

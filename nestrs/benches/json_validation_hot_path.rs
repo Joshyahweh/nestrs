@@ -2,9 +2,10 @@
 
 use axum::body::Body;
 use axum::http::Request;
-use criterion::{black_box, criterion_group, criterion_main, Criterion};
+use criterion::{criterion_group, criterion_main, Criterion};
 use nestrs::prelude::*;
 use nestrs::ValidatedBody;
+use std::hint::black_box;
 use tower::util::ServiceExt;
 
 #[derive(Default)]

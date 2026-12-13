@@ -7,6 +7,17 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Security
+
+- Lock `serde_json` 1.0.157 (RUSTSEC-2026-0649, RUSTSEC-2026-0650).
+  Deserializing `RawValue` from a `Map` skipped JSON validation, so untrusted
+  map data could produce a `RawValue` that was not one JSON value and rewrite
+  neighboring fields when embedded. Parsing `Value` from a crafted
+  `$serde_json::private::RawValue` also bypassed the nesting-depth limit and
+  could overflow the stack. 1.0.154 was the version in the tree. 1.0.157 is
+  the first patched release and sets `rust-version` 1.71, below the workspace
+  MSRV of 1.89.
+
 ## [2.0.0] - 2026-12-01
 
 Major release. Every crate that shared `1.7.1` is now `2.0.0`. The workspace MSRV stays **1.89**. `serial_test` stays on **3.x**.

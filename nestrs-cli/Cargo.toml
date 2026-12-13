@@ -27,7 +27,7 @@ nestrs-mcp = { path = "../nestrs-mcp", version = "2.0.0", optional = true }
 # feature list (even though we only test against SQLite) so users who
 # point DATABASE_URL at a Postgres server can run `db migrate run`
 # against the same code path.
-sqlx = { version = "=0.8.6", default-features = false, features = ["runtime-tokio", "tls-rustls-ring", "any", "macros", "postgres", "sqlite", "migrate"], optional = true }
+sqlx = { version = "=0.9.1", default-features = false, features = ["runtime-tokio", "tls-rustls-ring", "any", "macros", "postgres", "sqlite", "migrate"], optional = true }
 tokio = { workspace = true, features = ["macros", "rt", "rt-multi-thread"], optional = true }
 
 [[bin]]
@@ -48,5 +48,5 @@ db = ["dep:sqlx", "dep:tokio"]
 # Used by `tests/db_cli.rs` to verify migration results against a
 # SQLite file the CLI just wrote to. Reuses the same feature set as
 # the main dep so test reads match the CLI's writes.
-sqlx = { version = "=0.8.6", default-features = false, features = ["runtime-tokio", "tls-rustls-ring", "macros", "sqlite"] }
+sqlx = { version = "=0.9.1", default-features = false, features = ["runtime-tokio", "tls-rustls-ring", "macros", "sqlite"] }
 tokio = { workspace = true, features = ["macros", "rt", "rt-multi-thread"] }

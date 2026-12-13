@@ -28,7 +28,7 @@ nestrs = { path = "../nestrs", version = "2.0.0", optional = true }
 # `nestrs` crate re-uses the same `sqlx` dep under its `database-sqlx`
 # feature — duplicating it here keeps the cycle one-way
 # (`nestrs-mcp -> nestrs`).
-sqlx = { version = "0.8", optional = true }
+sqlx = { version = "0.9", optional = true }
 
 # MCP SDK — stdio transport is the default (Claude Code, Cursor, VS Code).
 # Streamable HTTP transport is gated behind the `http` feature for hosted use.

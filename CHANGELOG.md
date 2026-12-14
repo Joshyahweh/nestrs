@@ -9,6 +9,16 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ### Security
 
+- Lock `ecdsa` 0.17.1 (RUSTSEC-2026-0675). Prehash signing on a curve whose
+  order is not a whole number of bytes (NIST P-521) kept the low bits of the
+  prehash while RFC 6979 derived the nonce from the leftmost bits, so two
+  chosen prehashes could reuse a nonce and disclose the private key. 0.17.0
+  was the version in the tree, pulled in by `p256` and `p384` 0.14
+  (`jsonwebtoken` 12). Those curves are byte-aligned, so this bug does not
+  apply to them; the crate version is still in range for the advisory. 0.17.1
+  is the first patched release and sets `rust-version` 1.87, below the
+  workspace MSRV of 1.89. `p256` / `p384` 0.14 allow `ecdsa` ^0.17, so this is
+  a lockfile bump.
 - Lock `serde_json` 1.0.157 (RUSTSEC-2026-0649, RUSTSEC-2026-0650).
   Deserializing `RawValue` from a `Map` skipped JSON validation, so untrusted
   map data could produce a `RawValue` that was not one JSON value and rewrite

@@ -206,7 +206,7 @@ tower-http = { version = "0.6", features = ["cors", "catch-panic", "set-header",
 async-trait = "0.1"
 metrics = "0.24"
 # Recorder + render only; we expose `/metrics` via Axum (no built-in hyper listener / push gateway).
-metrics-exporter-prometheus = { version = "0.18", default-features = false }
+metrics-exporter-prometheus = { version = "0.19", default-features = false }
 tracing = "=0.1.44"
 tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt", "json"] }
 dotenvy = "0.15.7"

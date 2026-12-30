@@ -2484,7 +2484,7 @@ dependencies = [
  "idna",
  "ipnet",
  "jni",
- "rand 0.10.3",
+ "rand 0.10.5",
  "thiserror 2.0.21",
  "tinyvec",
  "tokio",
@@ -2504,7 +2504,7 @@ dependencies = [
  "jni",
  "once_cell",
  "prefix-trie",
- "rand 0.10.3",
+ "rand 0.10.5",
  "ring",
  "thiserror 2.0.21",
  "tinyvec",
@@ -2529,7 +2529,7 @@ dependencies = [
  "ndk-context",
  "once_cell",
  "parking_lot",
- "rand 0.10.3",
+ "rand 0.10.5",
  "resolv-conf",
  "smallvec",
  "system-configuration",
@@ -3875,7 +3875,7 @@ dependencies = [
  "opentelemetry-otlp",
  "opentelemetry_sdk",
  "pkcs8 0.11.0",
- "rand 0.10.3",
+ "rand 0.10.5",
  "redis",
  "schemars 1.2.3",
  "serde",
@@ -4200,7 +4200,7 @@ dependencies = [
  "oauth2",
  "parking_lot",
  "pkcs8 0.11.0",
- "rand 0.10.3",
+ "rand 0.10.5",
  "reqwest 0.12.28",
  "serde",
  "serde_json",
@@ -4272,7 +4272,7 @@ dependencies = [
  "criterion",
  "futures-util",
  "nestrs-core",
- "rand 0.10.3",
+ "rand 0.10.5",
  "serde",
  "serde_json",
  "tokio",
@@ -4631,7 +4631,7 @@ dependencies = [
  "parking_lot",
  "percent-encoding",
  "quick-xml",
- "rand 0.10.3",
+ "rand 0.10.5",
  "reqwest 0.13.5",
  "rustls-pki-types",
  "serde",
@@ -4847,7 +4847,7 @@ dependencies = [
  "hmac 0.12.1",
  "pkcs12",
  "pkcs5",
- "rand 0.10.3",
+ "rand 0.10.5",
  "rc2",
  "sha1 0.10.7",
  "sha2 0.10.9",
@@ -5573,7 +5573,7 @@ dependencies = [
  "bytes",
  "getrandom 0.4.3",
  "lru-slab",
- "rand 0.10.3",
+ "rand 0.10.5",
  "rand_pcg",
  "ring",
  "rustc-hash",
@@ -5650,9 +5650,9 @@ dependencies = [
 
 [[package]]
 name = "rand"
-version = "0.10.3"
+version = "0.10.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "65c9fb96cbc91e3478eaae79a69fcd3f1ae4ad052e471fe6732fff548984b4af"
+checksum = "c3c39e495a89562f371647a166266ac5e2e5e1734a9961edbf41222eab2697d7"
 dependencies = [
  "chacha20",
  "getrandom 0.4.3",
@@ -5995,7 +5995,7 @@ dependencies = [
  "pastey",
  "percent-encoding",
  "pin-project-lite",
- "rand 0.10.3",
+ "rand 0.10.5",
  "rmcp-macros",
  "schemars 1.2.3",
  "serde",

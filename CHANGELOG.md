@@ -7,6 +7,13 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- `metrics` 0.25 with `metrics-exporter-prometheus` 0.19. The exporter 0.19
+  recorder implements the `metrics` 0.25 `Recorder` trait, so the workspace
+  facade moves with it. Both crates set `rust-version` 1.85, below the
+  workspace MSRV of 1.89.
+
 ### Security
 
 - Lock `ecdsa` 0.17.1 (RUSTSEC-2026-0675). Prehash signing on a curve whose
